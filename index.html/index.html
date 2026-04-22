@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>「カサンドラ」心の再生ロードマップ｜高度セルフケア診断</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Shippori+Mincho:wght@600;800&display=swap');
+
+        :root {
+            --soft-pink: #fff5f6;
+            --main-rose: #d88395;
+            --deep-rose: #b56576;
+            --safe-blue: #eef2ff;
+            --text-main: #4a4a4a;
+            --line-green: #06C755;
+        }
+
+        body {
+            font-family: "UD Digi Kyokasho N-R", "UD デジタル 教科書体 N-R", "Noto Sans JP", sans-serif;
+            background-color: #fcfafb;
+            color: var(--text-main);
+            line-height: 1.8;
+        }
+
+        .font-serif { font-family: 'Shippori Mincho', serif; }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(216, 131, 149, 0.08);
+        }
+
+        .gradient-header {
+            background: linear-gradient(135deg, #fff5f6 0%, #f3f4ff 100%);
+        }
+
+        .btn-check {
+            background: linear-gradient(90deg, #d88395, #b56576);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-check:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(181, 101, 118, 0.3);
+        }
+
+        .btn-line {
+            background-color: var(--line-green);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(6, 199, 85, 0.3);
+        }
+        .btn-line:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.05);
+            box-shadow: 0 8px 25px rgba(6, 199, 85, 0.4);
+        }
+
+        .roadmap-step {
+            position: relative;
+            padding-left: 3rem;
+            padding-bottom: 2.5rem;
+            border-left: 2px solid var(--soft-pink);
+        }
+
+        .roadmap-step:last-child { border-left: none; }
+
+        .roadmap-step::before {
+            content: '';
+            position: absolute;
+            left: -11px;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background: #fff;
+            border: 4px solid var(--main-rose);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .q-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 1rem;
+            background: #fdfdfd;
+            border: 1px solid #f0f0f0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.85rem;
+        }
+
+        .q-label:hover { background: var(--soft-pink); }
+        input[type="radio"]:checked + .q-label {
+            background: #fff0f3;
+            border-color: var(--main-rose);
+            color: var(--deep-rose);
+            font-weight: bold;
+        }
+
+        .category-title {
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--main-rose);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        #result-area {
+            display: none;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-20">
+
+    <!-- ヘッダー -->
+    <header class="gradient-header py-20 px-6 text-center border-b border-white shadow-sm mb-12">
+        <div class="max-w-4xl mx-auto">
+            <span class="inline-block px-4 py-1 bg-white/60 rounded-full text-[10px] font-bold tracking-[0.3em] text-rose-400 mb-6 uppercase tracking-widest">Self-Recovery Program</span>
+            <h1 class="text-3xl md:text-5xl font-serif font-black mb-6 text-slate-700 leading-tight">「カサンドラ」<br>心の再生ロードマップ</h1>
+            <p class="text-sm md:text-lg text-slate-500 max-w-2xl mx-auto leading-relaxed">
+                誰にも分かってもらえない孤独。その重さを紐解き、<br class="hidden md:block">
+                あなたが自分自身の人生を取り戻すための羅針盤を作ります。
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-5">
+
+        <!-- 診断セクション -->
+        <section class="glass-card p-8 md:p-16 mb-20">
+            <div class="flex items-center gap-4 mb-12 border-b border-rose-50 pb-6">
+                <div class="bg-rose-100 w-12 h-12 rounded-2xl flex items-center justify-center text-rose-500">
+                    <i class="fas fa-stethoscope text-xl"></i>
+                </div>
+                <div>
+                    <h2 class="text-xl md:text-2xl font-bold">高度セルフチェック</h2>
+                    <p class="text-xs text-slate-400 mt-1">今の感覚に最も近いものを選んでください</p>
+                </div>
+            </div>
+            
+            <div id="quiz-container" class="space-y-12">
+                
+                <!-- Category 1: Relationship -->
+                <div class="space-y-8">
+                    <span class="category-title"><i class="fas fa-comments mr-2"></i> Category 01: パートナーとの関係性</span>
+                    
+                    <div class="space-y-4">
+                        <p class="text-sm font-bold">Q1. 大切な話をしようとしても、空返事だったり、急に怒り出したりすることがありますか？</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <label><input type="radio" name="c1_q1" value="3" class="hidden"><div class="q-label">頻繁にある</div></label>
+                            <label><input type="radio" name="c1_q1" value="1" class="hidden"><div class="q-label">時々ある</div></label>
+                            <label><input type="radio" name="c1_q1" value="0" class="hidden"><div class="q-label">ほとんどない</div></label>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <p class="text-sm font-bold">Q2. あなたの体調不良や悲しみに対して、共感や労いの言葉がほとんどありませんか？</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <label><input type="radio" name="c1_q2" value="3" class="hidden"><div class="q-label">全くない</div></label>
+                            <label><input type="radio" name="c1_q2" value="1" class="hidden"><div class="q-label">少しはある</div></label>
+                            <label><input type="radio" name="c1_q2" value="0" class="hidden"><div class="q-label">十分にある</div></label>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <p class="text-sm font-bold">Q3. 二人でいる時の方が、一人でいる時よりも強い「孤独」を感じますか？</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <label><input type="radio" name="c1_q3" value="3" class="hidden"><div class="q-label">常に感じる</div></label>
+                            <label><input type="radio" name="c1_q3" value="1" class="hidden"><div class="q-label">時々感じる</div></label>
+                            <label><input type="radio" name="c1_q3" value="0" class="hidden"><div class="q-label">感じない</div></label>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <p class="text-sm font-bold">Q4. パートナーの予測不能な「自分ルール」や「こだわり」に振り回されていますか？</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <label><input type="radio" name="c1_q4" value="3" class="hidden"><div class="q-label">強く振り回されている</div></label>
+                            <label><input type="radio" name="c1_q4" value="1" class="hidden"><div class="q-label">少しある</div></label>
+                            <label><input type="radio" name="c1_q4" value="0" class="hidden"><div class="q-label">自由を保てている</div></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 2: Mind & Body -->
+                <div class="space-y-8">
+                    <span class="category-title"><i class="fas fa-heart-pulse mr-2"></i> Category 02: あなたの心と体の状態</span>
+                    
+                    <div class="space-y-4">
+                        <p class="text-sm font-bold">Q5. 原因不明の頭痛、不眠、めまい、動悸などの症状が続いていますか？</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <label><input type="radio" name="c2_q1" value="3" class="hidden"><div class="q-label">深刻に続いている</div></label>
+                            <label><input type="radio" name="c2_q1" value="1" class="hidden"><div class="q-label">たまにある</div></label>
+                            <label><input type="radio" name="c2_q1" value="0" class="hidden"><div class="q-label">健康である</div></label>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <p class="text-sm font-bold">Q6. 以前は楽しめていた趣味や外出に、全く意欲が湧かなくなりましたか？</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <label><input type="radio" name="c2_q2" value="3" class="hidden"><div class="q-label">全く湧かない</div></label>
+                            <label><input type="radio" name="c2_q2" value="1" class="hidden"><div class="q-label">少し減った</div></label>
+                            <label><input type="radio" name="c2_q2" value="0" class="hidden"><div class="q-label">変わらず楽しめる</div></label>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <p class="text-sm font-bold">Q7. 急に涙が止まらなくなったり、激しい虚無感に襲われることがありますか？</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <label><input type="radio" name="c2_q3" value="3" class="hidden"><div class="q-label">頻繁にある</div></label>
+                            <label><input type="radio" name="c2_q3" value="1" class="hidden"><div class="q-label">たまにある</div></label>
+                            <label><input type="radio" name="c2_q3" value="0" class="hidden"><div class="q-label">ほとんどない</div></label>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <p class="text-sm font-bold">Q8. 常に緊張状態にあり、パートナーが帰宅する音がするとビクッとしませんか？</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <label><input type="radio" name="c2_q4" value="3" class="hidden"><div class="q-label">常にビクッとする</div></label>
+                            <label><input type="radio" name="c2_q4" value="1" class="hidden"><div class="q-label">時々ある</div></label>
+                            <label><input type="radio" name="c2_q4" value="0" class="hidden"><div class="q-label">安心していられる</div></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 3: Self-Perception -->
+                <div class="space-y-8">
+                    <span class="category-title"><i class="fas fa-user-shield mr-2"></i> Category 03: 自己認識・周囲の環境</span>
+                    
+                    <div class="space-y-4">
+                        <p class="text-sm font-bold">Q9. 「私がもっと頑張れば」「私の伝え方が悪いのかな」と自分を責めてしまいますか？</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <label><input type="radio" name="c3_q1" value="3" class="hidden"><div class="q-label">いつも自分を責める</div></label>
+                            <label><input type="radio" name="c3_q1" value="1" class="hidden"><div class="q-label">時々そう思う</div></label>
+                            <label><input type="radio" name="c3_q1" value="0" class="hidden"><div class="q-label">相手にも非がある</div></label>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <p class="text-sm font-bold">Q10. パートナーの外面が良いため、周囲に相談しても「贅沢な悩みだ」と思われそうで怖いですか？</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <label><input type="radio" name="c3_q2" value="3" class="hidden"><div class="q-label">非常に怖い・絶望している</div></label>
+                            <label><input type="radio" name="c3_q2" value="1" class="hidden"><div class="q-label">少し不安</div></label>
+                            <label><input type="radio" name="c3_q2" value="0" class="hidden"><div class="q-label">理解者がいる</div></label>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <p class="text-sm font-bold">Q11. 自分の価値観が分からなくなり、自分が「透明人間」になったように感じますか？</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <label><input type="radio" name="c3_q3" value="3" class="hidden"><div class="q-label">強く感じる</div></label>
+                            <label><input type="radio" name="c3_q3" value="1" class="hidden"><div class="q-label">たまに感じる</div></label>
+                            <label><input type="radio" name="c3_q3" value="0" class="hidden"><div class="q-label">自分を持っている</div></label>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <p class="text-sm font-bold">Q12. 「もう何を言っても無駄だ」と、関係の修復を諦める絶望の中にいますか？</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <label><input type="radio" name="c3_q4" value="3" class="hidden"><div class="q-label">完全に諦めている</div></label>
+                            <label><input type="radio" name="c3_q4" value="1" class="hidden"><div class="q-label">諦めかけている</div></label>
+                            <label><input type="radio" name="c3_q4" value="0" class="hidden"><div class="q-label">希望を持っている</div></label>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="analyzeResults()" class="w-full mt-10 py-5 text-white font-bold rounded-2xl btn-check text-lg shadow-lg">
+                    詳細な分析結果を表示する
+                </button>
+            </div>
+
+            <!-- 診断結果表示エリア -->
+            <div id="result-area" class="mt-20 border-t-2 border-rose-100 pt-16">
+                
+                <div class="text-center mb-16">
+                    <h3 class="text-2xl md:text-3xl font-serif font-black text-rose-500 mb-4" id="res-level-title">分析結果</h3>
+                    <p class="text-sm text-slate-500" id="res-level-desc"></p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16 items-center">
+                    <!-- レーダーチャート -->
+                    <div class="bg-white p-6 rounded-3xl shadow-inner border border-slate-50 h-[400px] flex items-center justify-center">
+                        <canvas id="analysisChart"></canvas>
+                    </div>
+                    
+                    <!-- カテゴリ別解説 -->
+                    <div class="space-y-8">
+                        <div class="bg-white p-6 rounded-2xl border-l-4 border-rose-400 shadow-sm">
+                            <h4 class="font-bold text-sm mb-2 text-rose-600 uppercase tracking-widest text-[10px]">Analysis 01: 関係の歪み度</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed" id="detail-cat1"></p>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border-l-4 border-indigo-400 shadow-sm">
+                            <h4 class="font-bold text-sm mb-2 text-indigo-600 uppercase tracking-widest text-[10px]">Analysis 02: 心身の摩耗度</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed" id="detail-cat2"></p>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border-l-4 border-emerald-400 shadow-sm">
+                            <h4 class="font-bold text-sm mb-2 text-emerald-600 uppercase tracking-widest text-[10px]">Analysis 03: 自己の喪失度</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed" id="detail-cat3"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-rose-50 p-8 md:p-12 rounded-[2rem] border border-rose-100 mb-16">
+                    <h4 class="text-lg font-bold text-rose-600 mb-6 flex items-center gap-3">
+                        <i class="fas fa-envelope-open-text"></i> 専門家からのメッセージ
+                    </h4>
+                    <div class="text-sm md:text-base leading-loose text-slate-600 whitespace-pre-wrap" id="expert-advice"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 未来へのロードマップ -->
+        <section id="roadmap-section" class="space-y-12 pb-20">
+            <div class="flex items-center gap-4 border-b border-slate-200 pb-6">
+                <div class="bg-indigo-50 w-12 h-12 rounded-2xl flex items-center justify-center text-indigo-500">
+                    <i class="fas fa-map-location-dot text-xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold">自分を取り戻す 4つのステップ</h2>
+            </div>
+
+            <div class="max-w-3xl ml-4">
+                <div class="roadmap-step">
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-50">
+                        <h4 class="font-bold text-rose-500 text-lg mb-2">STEP 1：教育と認識（Education）</h4>
+                        <p class="text-sm text-slate-500 leading-relaxed">
+                            今の苦しさが、パートナーの脳の特性（AS等）とのミスマッチによる「二次被害」であることを正しく理解しましょう。自分を責めるのを止めることが、全ての始まりです。
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="roadmap-step">
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-50">
+                        <h4 class="font-bold text-indigo-500 text-lg mb-2">STEP 2：境界線を引く（Safety）</h4>
+                        <p class="text-sm text-slate-500 leading-relaxed">
+                            「分かってもらおう」と期待するエネルギーを、一旦自分のために使いましょう。境界線を引くことは、冷たさではなく「あなた自身の心を守る盾」です。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="roadmap-step">
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-50">
+                        <h4 class="font-bold text-emerald-500 text-lg mb-2">STEP 3：自己の再定義（Re-definition）</h4>
+                        <p class="text-sm text-slate-500 leading-relaxed">
+                            失われた自尊心を少しずつ修復します。小さな「快」を大切にしてください。好きな場所へ行く、自分の感覚に従う。パートナー不在の場所で、あなた自身の感覚を呼び戻します。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="roadmap-step">
+                    <div class="bg-gradient-to-r from-rose-400 to-indigo-500 p-1 rounded-3xl shadow-xl">
+                        <div class="bg-white p-8 rounded-[1.4rem]">
+                            <h4 class="font-black text-transparent bg-clip-text bg-gradient-to-r from-rose-500 to-indigo-600 text-xl mb-3 italic">GOAL：自分の人生を歩む</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                パートナーがどうあれ、私は私の人生を幸せにする。共感の不在を嘆くのではなく、外の世界で豊かな繋がりを持ち、笑顔で「私は私」と言える未来へ向かいます。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 最終誘導セクション -->
+        <section class="mt-20 text-center space-y-8 bg-white p-12 rounded-[3rem] shadow-xl border border-rose-50">
+            <div class="space-y-4">
+                <h3 class="text-2xl font-black text-slate-800">一人で抱え込み、<br class="md:hidden">限界を感じていませんか？</h3>
+                <p class="text-sm text-slate-500 max-w-md mx-auto leading-relaxed">
+                    この診断結果をより深く掘り下げ、具体的な「あなた専用の改善ステップ」を専門家が一緒に考えます。
+                </p>
+            </div>
+
+            <a href="https://fx149rmt.autosns.app/addfriend/s/jRnKpCY4PI/@065abypx" target="_blank" class="inline-flex flex-col items-center justify-center gap-1 btn-line text-white py-6 px-12 rounded-full font-black text-lg transition-transform active:scale-95 w-full md:w-auto">
+                <div class="flex items-center gap-3">
+                    <i class="fab fa-line text-3xl"></i>
+                    <span>LINEで詳しく診断や相談する</span>
+                </div>
+                <span class="text-[10px] opacity-80 font-bold tracking-widest uppercase">Expert Consultation & Deep Analysis</span>
+            </a>
+
+            <p class="text-[10px] text-slate-400">※カサンドラ症候群に特化した専門のアドバイザーが個別に対応いたします</p>
+        </section>
+
+    </main>
+
+    <footer class="text-center pt-24 border-t border-slate-100 mx-10">
+        <div class="text-rose-200 text-3xl mb-8"><i class="fas fa-heart"></i></div>
+        <p class="text-[10px] text-slate-400 tracking-[0.5em] uppercase font-bold">&copy; 2026 Cassandra Heart Regeneration Roadmap</p>
+    </footer>
+
+    <script>
+        let myChart = null;
+
+        function analyzeResults() {
+            const categories = {
+                cat1: ['c1_q1', 'c1_q2', 'c1_q3', 'c1_q4'], // 関係性
+                cat2: ['c2_q1', 'c2_q2', 'c2_q3', 'c2_q4'], // 心身
+                cat3: ['c3_q1', 'c3_q2', 'c3_q3', 'c3_q4']  // 自己認識
+            };
+
+            let scores = { cat1: 0, cat2: 0, cat3: 0 };
+            let total = 0;
+            let complete = true;
+
+            for (let cat in categories) {
+                categories[cat].forEach(q => {
+                    const el = document.querySelector(`input[name="${q}"]:checked`);
+                    if (el) {
+                        const val = parseInt(el.value);
+                        scores[cat] += val;
+                        total += val;
+                    } else {
+                        complete = false;
+                    }
+                });
+            }
+
+            if (!complete) {
+                alert("全ての項目にチェックを入れてください。");
+                return;
+            }
+
+            // 結果表示
+            const resultArea = document.getElementById('result-area');
+            resultArea.style.display = 'block';
+
+            // レベル分け
+            let levelTitle = "";
+            let levelDesc = "";
+            let advice = "";
+
+            if (total >= 28) {
+                levelTitle = "限界を超えた「重度」の停滞状態";
+                levelDesc = "心身ともに限界を迎えています。一刻も早い休息と、専門的なサポートが必要です。";
+                advice = "あなたは今まで、信じられないほど一人で耐えてきましたね。今の状況は、あなたの性格や努力不足によるものではなく、脳の特性の違いによる「致命的なミスマッチ」から生じているものです。砂漠で水を求めて彷徨うような喉の渇き（共感の欠如）は、あなたが悪いからではありません。\n\nまずは「相手を理解させよう」という努力を100%止めてください。そのエネルギーを全て、あなたの身体を休めるためだけに使ってください。罪悪感を持たず、自分を守るためのシェルターを心の内に作ってください。";
+            } else if (total >= 16) {
+                levelTitle = "エネルギー枯渇の「中等度」警戒状態";
+                levelDesc = "日々の違和感により、あなたのエネルギーが著しく減少しています。";
+                advice = "「自分がおかしくなったのではないか？」という不安の中にいませんか？カサンドラ症候群の最も辛い点は、周囲から理解されない孤独です。あなたの直感は正しいです。その違和感を無視しないでください。\n\n「期待」は最大の毒になります。パートナーには情緒的な共感機能が備わっていない可能性があることを、ドライに受け入れる練習を始めましょう。代わりに、あなたの気持ちを100%分かってくれる「場所」や「仲間」を外に作ってください。";
+            } else {
+                levelTitle = "違和感の芽生え「軽度」の初期段階";
+                levelDesc = "まだ自分を保てていますが、少しずつ心の侵食が始まっています。";
+                advice = "些細な違和感を「気のせい」にしないでください。初期の段階で正しい知識を得ることは、将来の深刻な健康被害を防ぐ最大の防御になります。\n\nカサンドラに関するメカニズムを理解すること。そして、パートナー以外のコミュニティを大切にすること。自分の「好き」という感覚を毎日1つでも良いので確認する習慣をつけ、自分軸を太く保ち続けてください。";
+            }
+
+            document.getElementById('res-level-title').innerText = levelTitle;
+            document.getElementById('res-level-desc').innerText = levelDesc;
+            document.getElementById('expert-advice').innerText = advice;
+
+            // カテゴリ別詳細メッセージ
+            const getDetailMsg = (score, type) => {
+                if (score >= 9) return `【深刻】${type}において非常に高いストレスを抱えています。早急なケアが必要です。`;
+                if (score >= 5) return `【警戒】${type}に歪みが生じ、蓄積ダメージが見られます。`;
+                return `【安定】${type}は比較的良好ですが、意識的な予防が有効です。`;
+            };
+            document.getElementById('detail-cat1').innerText = getDetailMsg(scores.cat1, "パートナーとの交流");
+            document.getElementById('detail-cat2').innerText = getDetailMsg(scores.cat2, "精神・身体的コンディション");
+            document.getElementById('detail-cat3').innerText = getDetailMsg(scores.cat3, "自分らしさ・社会環境");
+
+            // チャート更新
+            updateChart([scores.cat1, scores.cat2, scores.cat3]);
+
+            // 結果位置へスクロール
+            resultArea.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function updateChart(data) {
+            const ctx = document.getElementById('analysisChart').getContext('2d');
+            if (myChart) myChart.destroy();
+
+            myChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['関係の歪み', '心身の摩耗', '自己の喪失'],
+                    datasets: [{
+                        label: 'あなたの現在地',
+                        data: data,
+                        backgroundColor: 'rgba(216, 131, 149, 0.2)',
+                        borderColor: '#d88395',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#fff',
+                        pointBorderColor: '#d88395',
+                        pointRadius: 5
+                    }]
+                },
+                options: {
+                    scales: {
+                        r: {
+                            min: 0,
+                            max: 12,
+                            ticks: { display: false, stepSize: 3 },
+                            grid: { color: '#f0f0f0' },
+                            pointLabels: {
+                                font: { size: 14, weight: 'bold' },
+                                color: '#4a4a4a'
+                            }
+                        }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
